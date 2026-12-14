@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An introduction to six deceptive visualization techniques followed by a six-question D3 quiz.">
+    <title>Can You Spot the Deceptive Chart?</title>
+    <link rel="preconnect" href="https://d3js.org">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="quiz-app">
+      <!-- Reading section -->
+      <article class="learning-article" aria-labelledby="article-title">
+        <header class="article-header">
+          <h1 id="article-title" class="article-title">How visualizations can mislead</h1>
+        </header>
+
+        <!-- Cherry-picked time-window example -->
+        <section class="deception-example introduction-example" aria-label="Cherry-picked time window">
+          <div class="example-copy">
+            <p class="article-intro">In February of 2022, Russia began its land invasion of Ukraine, starting a war that would cost thousands of lives, and cause the global oil market to experience a major supply shock. The graphs below both show the impact this shock had in different countries. However, if you take a closer look, you will realize they tell two very different stories. Both graphs organize countries from largest to smallest change in oil price, but the United States is listed 9th in graph A and 1st in graph B. So what&rsquo;s causing this difference? The answer is a <strong>cherry-picked time window</strong>. You will notice that graph A uses the average across 2021 and 2022, while graph B compares each countries&rsquo; December 2021 import price to their highest month in all of 2022. Even though it might look cleaner, graph B makes a clear attempt to deceive the user with intentionally misleading data. A visualization like graph B could be used to persuade people of something that isn&rsquo;t true, push a false narrative, or simply spread misinformation. Reflect for a moment. If one of these graphs were in a magazine or news article, how long would you spend analysing it? Would you even read the title or description of the graph? If you came across the deceptive visualization, would you have noticed there was something wrong? The cherry-picked time window is one of six deception techniques used by creators of these visualizations that we will discuss in this article.</p>
+          </div>
+          <div class="time-window-graphs" role="group" aria-label="Graph A and graph B: two crude-oil import price comparisons using different time windows">
+            <figure class="time-window-figure">
+              <span class="graph-letter" aria-hidden="true">A</span>
+              <div class="graph-content">
+                <img src="images/cherry-picked-time-window-graph-a.png" alt="Graph A: grouped bars comparing the average annual crude-oil import price in 2021 and 2022 for eleven countries. The United States is ninth in the order.">
+              </div>
+            </figure>
+            <figure class="time-window-figure">
+              <span class="graph-letter" aria-hidden="true">B</span>
+              <div class="graph-content">
+                <img src="images/cherry-picked-time-window-graph-b.png" alt="Graph B: horizontal bars showing each country's percentage increase from its December 2021 crude-oil import price to its highest monthly price in 2022. The United States is first in the order.">
+                <p class="source-caption">Source: <a href="https://observablehq.com/@jacksonhaught/assignment-3" target="_blank" rel="noopener noreferrer">https://observablehq.com/@jacksonhaught/assignment-3</a></p>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Truncated-axis example -->
+        <section class="deception-example" aria-label="Truncated axis">
+          <div class="example-copy">
+            <p>When looking at a bar chart, the first point of focus is almost always the height of the bars. After all, that is the whole point of a bar chart, to use bars to compare relative heights. If one bar is much taller or shorter than another, the first impression is that these categories must be significantly different. That is what makes a <strong>truncated axis</strong> so effective at misleading someone. In this example, Happajoy and Pollaway are separated by only 0.2 percentage points, but the axis begins at 30.2 instead of zero. The difference is very small, yet the chart makes Happajoy appear much more effective. The labels give the real values away, but the design makes the gap feel much larger than it actually is.</p>
+          </div>
+          <figure class="example-figure">
+            <img src="images/truncated-axis.png" alt="Bar chart titled Effectiveness of Allergy Medicines. The axis starts at 30.2 percent, making Happajoy at 30.6 percent appear substantially taller than Pollaway at 30.4 percent.">
+            <p class="source-caption">Source: <a href="https://trinachi.github.io/data-design-builds/ch18.html" target="_blank" rel="noopener noreferrer">https://trinachi.github.io/data-design-builds/ch18.html</a></p>
+          </figure>
+        </section>
+
+        <!-- Base-rate-neglect example -->
+        <section class="deception-example" aria-label="Base-rate neglect">
+          <div class="example-copy">
+            <p>During the COVID-19 pandemic, you may have heard that a significant number of vaccinated people were still dying of COVID. Maybe even the same as the number of vaccinated people dying from COVID. However, this claim fails to acknowledge that the number of vaccinated people may not have been the same as the number of unvaccinated people. The visualization below can be confusing because both groups appear to have the same number of negative outcomes. If you were to only look at the columns that showed COVID deaths, the groups would look the same. This is called <strong>base-rate neglect</strong>. There are only 10 people in the unvaccinated group and 50 people in the vaccinated group, so the same number of outcomes represents a much larger share of the first group. Before comparing counts, it is important to ask how large each group was to begin with. Without that context, the chart can make two very different risks look the same.</p>
+          </div>
+          <figure class="example-figure">
+            <img src="images/base-rate-neglect.png" alt="Icon chart showing 10 unvaccinated people and 50 vaccinated people, with outcome icons mixed into groups of very different sizes.">
+            <p class="source-caption">Source: <a href="https://ourworldindata.org/covid-deaths-by-vaccination" target="_blank" rel="noopener noreferrer">https://ourworldindata.org/covid-deaths-by-vaccination</a></p>
+          </figure>
+        </section>
+
+        <!-- Raw-counts example -->
+        <section class="deception-example" aria-label="Raw counts where rates are needed">
+          <div class="example-copy">
+            <p>Sometimes a graph gives you accurate numbers but does not give you the full story. This happens when visualizations use <strong>raw counts where rates are needed</strong>. In the change population chart, you will notice that bigger states with higher populations appear on both ends of the scale. Texas has the largest increase because more people moved there than to any other state. However, Texas also has a much larger population and area than most of the states in the graph. Wyoming on the other hand has a relatively small population compared to other states, so even if their population increased dramatically compared to the year prior, it would still be placed near the middle of this chart. A percentage change or per-capita rate would show how much each state changed relative to its size. Without that comparison, a large state can look more important simply because it started with more people.</p>
+          </div>
+          <figure class="example-figure raw-counts-figure">
+            <img src="images/raw-counts-where-rates-are-needed.png" alt="Horizontal bar chart of 2020 population changes by state, showing Texas with the largest raw increase and New York with the largest raw decrease.">
+            <p class="source-caption">Source: <a href="https://blogs.sas.com/content/iml/2023/11/20/plot-rates.html" target="_blank" rel="noopener noreferrer">https://blogs.sas.com/content/iml/2023/11/20/plot-rates.html</a></p>
+          </figure>
+        </section>
+
+        <!-- Inverted-axis example -->
+        <section class="deception-example" aria-label="Inverted axis">
+          <div class="example-copy">
+            <p>Most people are used to interpreting a scale from the bottom up. Larger values are typically placed higher on an axis, so moving up the graph represents an increase in the variable being measured. An <strong>inverted axis</strong> flips that expectation. In the chart below, zero is at the top and 1,000 is at the bottom, which makes the area chart harder to read correctly at a glance. The numbers are still labeled, but the usual visual meaning of up and down has been reversed. Without a careful analysis, this graph makes it appear that gun deaths had a decrease after 2005. The annotation about Florida enacting the &ldquo;Stand Your Ground&rdquo; Law in 2005 makes this interpretation even more dangerous. The graph implies that the &ldquo;Stand Your Ground&rdquo; Law decreased the number of gun deaths when in fact the opposite is likely true.</p>
+          </div>
+          <figure class="example-figure">
+            <img src="images/inverted-axis.png" alt="Line chart titled Gun Deaths in Florida with the vertical axis inverted: zero is at the top and 1,000 is at the bottom.">
+            <p class="source-caption">Source: <a href="https://www.misleadingcharts.com/gallery/florida-stand-your-ground" target="_blank" rel="noopener noreferrer">https://www.misleadingcharts.com/gallery/florida-stand-your-ground</a></p>
+          </figure>
+        </section>
+
+        <!-- Unsupported-causal-claim example -->
+        <section class="deception-example" aria-label="Unsupported causal claim">
+          <div class="example-copy">
+            <p>The last technique this article covers is the <strong>unsupported causal claim</strong>. A graph can show a correlation between two trends, but that does not automatically mean one caused the other. This example compares <em>The Big Bang Theory</em> viewership with Google searches for &ldquo;how to make baby.&rdquo; The lines follow a similar pattern, but it would be ridiculous to say that the increased popularity of <em>The Big Bang Theory</em> caused an increased interest or curiosity about the means of human reproduction. This graph is a reminder that correlation &ne; causation.</p>
+          </div>
+          <figure class="example-figure">
+            <img src="images/unsupported-causal-claim.png" alt="Chart showing a correlation between viewership of The Big Bang Theory and Google searches for how to make baby.">
+            <p class="source-caption">Source: <a href="https://www.tylervigen.com/spurious/correlation/1402_viewership-of-the-big-bang-theory_correlates-with_google-searches-for-how-to-make-baby" target="_blank" rel="noopener noreferrer">https://www.tylervigen.com/spurious/correlation/1402_viewership-of-the-big-bang-theory_correlates-with_google-searches-for-how-to-make-baby</a></p>
+          </figure>
+        </section>
+
+        <!-- Quiz transition -->
+        <section class="quiz-introduction" aria-labelledby="quiz-heading">
+          <h2 id="quiz-heading">Can you spot the deceptive visualization?</h2>
+          <p>Each question below presents two visualizations based on the same information. Select the version whose design is more likely to mislead, then submit your answer.</p>
+        </section>
+      </article>
+
+      <!-- Timed quiz start screen -->
+      <section id="start-screen" class="start-screen" aria-labelledby="start-title">
+        <div class="start-panel">
+          <p class="start-kicker">6-question timed quiz</p>
+          <h1 id="start-title">Ready to spot deceptive visualizations?</h1>
+          <p class="start-copy">You will have 30 seconds to choose the deceptive visualization in each question.</p>
+          <button id="start-quiz" class="submit-answer start-button" type="button">Start quiz</button>
+          <p id="start-error" class="start-error" role="alert" hidden>Unable to load the quiz visualizations. Check your connection and reload the page.</p>
+        </div>
+      </section>
+
+      <!-- Active question screen -->
+      <section id="quiz-screen" class="quiz-screen" hidden aria-labelledby="question-title">
+        <header class="quiz-header">
+          <p id="progress-label" class="progress-label" aria-live="polite">Question 1 of 6</p>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progress-fill" class="progress-fill"></span>
+          </div>
+        </header>
+
+        <section class="question-panel">
+          <!-- Question prompt and countdown timer -->
+          <div class="question-heading">
+            <h1 id="question-title">Which of these is a deceptive visualization?</h1>
+            <div id="question-timer" class="question-timer is-safe" role="timer" aria-label="30 seconds remaining">
+              <svg class="timer-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+                <circle class="timer-ring-track" cx="22" cy="22" r="16"></circle>
+                <circle id="timer-ring-progress" class="timer-ring-progress" cx="22" cy="22" r="16" transform="rotate(-90 22 22)"></circle>
+              </svg>
+              <span id="timer-value" class="timer-value" aria-hidden="true">30</span>
+            </div>
+          </div>
+          <p id="question-instruction">Click A or B, then submit your answer.</p>
+
+          <!-- A/B visualization choices -->
+          <div class="answer-options" aria-label="Visualization choices">
+            <button id="choice-a" class="answer-option" type="button" data-choice="A" aria-pressed="false">
+              <span class="answer-letter" aria-hidden="true">A</span>
+              <span class="quiz-chart-title" aria-hidden="true"></span>
+              <span class="sr-only">Choose visualization A</span>
+              <div id="chart-a" class="quiz-chart" aria-hidden="true"></div>
+            </button>
+
+            <button id="choice-b" class="answer-option" type="button" data-choice="B" aria-pressed="false">
+              <span class="answer-letter" aria-hidden="true">B</span>
+              <span class="quiz-chart-title" aria-hidden="true"></span>
+              <span class="sr-only">Choose visualization B</span>
+              <div id="chart-b" class="quiz-chart" aria-hidden="true"></div>
+            </button>
+          </div>
+
+          <div class="submit-row">
+            <button id="submit-answer" class="submit-answer" type="button" disabled aria-disabled="true">Submit answer</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- Score summary -->
+      <section id="score-screen" class="score-screen" hidden aria-labelledby="score-title">
+        <p class="progress-label">Quiz complete</p>
+        <h1 id="score-title">Your score</h1>
+        <p id="score-display" class="score-display" aria-live="polite"></p>
+        <p id="score-message" class="score-message"></p>
+        <div class="score-actions">
+          <button id="retake-quiz" class="submit-answer" type="button">Retake quiz</button>
+          <button id="view-results" class="secondary-button" type="button">View results</button>
+        </div>
+      </section>
+
+      <!-- Question-by-question review -->
+      <section id="review-screen" class="review-screen" hidden aria-labelledby="review-title">
+        <header>
+          <p class="progress-label">Quiz results</p>
+          <h1 id="review-title">Answer review</h1>
+        </header>
+        <ol id="results-list" class="results-list" aria-label="Question-by-question results"></ol>
+        <div class="review-actions">
+          <button id="back-to-score" class="secondary-button" type="button">Back to score</button>
+          <button id="retake-from-results" class="submit-answer" type="button">Retake quiz</button>
+        </div>
+      </section>
+    </main>
+
+    <noscript>This quiz needs JavaScript enabled to render its D3 visualizations.</noscript>
+    <!-- Load D3 before the data, renderers, and quiz controller. -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/quiz-app.js"></script>
+  </body>
+</html>
